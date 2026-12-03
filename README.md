@@ -157,3 +157,13 @@ Fynn heeft een nieuw [schematic](https://github.com/GitCommitt/pcb-arcade-contro
 Nathan heeft gewerkt aan het de gaten die in de printplaat komen. Hij is ervoor gaan zorgen dat hij bestel ready word. Hierdoor kunnen we uiteindelijk zelf de componenten gaan solderen aangezien het onnodig is om elke component erop te laten solderen door de fabriek. Alleen de capacitors en de MCU (processor) is blijven zitten aangezien deze componenten te klein zijn om die met de hand te solderen ([Bekijk](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/sprints/sprint-1/pcb-holes.png)).
 
 Kevin heeft de connecties van PA11 en PA12 die eerst MCU_D- en MCU_D+ waren nu veranderd naar USB_D- en USB_D+. Dit omdat dit overeenkomt met de USB C connector die we gebruiken op de printplaat. Dit is ook aangepast op het schematic [(Bekijk)](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/sprints/sprint-1/schematic-usb_update.png). De traces van J3 naar U4 zijn beter geroute waardoor het nu er netter eruit ziet.
+
+## Sprint 2
+
+### Doelen
+
+...
+
+### Aanpak
+
+...
