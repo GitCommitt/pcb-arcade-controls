@@ -158,7 +158,7 @@ Nathan heeft gewerkt aan het de gaten die in de printplaat komen. Hij is ervoor 
 
 Kevin heeft de connecties van PA11 en PA12 die eerst MCU_D- en MCU_D+ waren nu veranderd naar USB_D- en USB_D+. Dit omdat dit overeenkomt met de USB C connector die we gebruiken op de printplaat. Dit is ook aangepast op het schematic [(Bekijk)](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/sprints/sprint-1/schematic-usb_update.png). De traces van J3 naar U4 zijn beter geroute waardoor het nu er netter eruit ziet.
 
-## Sprint 2
+## Sprint 2 [↗️](https://github.com/GitCommitt/pcb-arcade-controls/tree/main/attachments/sprints/spint-2)
 
 ### Doelen
 
