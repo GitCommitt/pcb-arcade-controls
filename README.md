@@ -162,8 +162,10 @@ Kevin heeft de connecties van PA11 en PA12 die eerst MCU_D- en MCU_D+ waren nu v
 
 ### Doelen
 
-...
+De doelen voor sprint 2 zijn de volgende dingen. We wilden het printlaat ontwerp afmaken waar we de huidige 3 weken mee bezig zijn geweest. OOk willen we ervoor zorgen dat we uiteindelijk het ontwerp van de printplaat ook kunnne bestelllen. 
 
 ### Aanpak
 
-...
+Fynn is begonnen met het maken van de ledstrip die er op gemonteerd moet gaan worden. Hij heeft dit opgezocht op internet. Fynn en Daan zijn hier over gaan denken en realiseren. Fynn realiseerde het ontwerp en ik bedacht wat het beste en het handigste is voor normaal gebruik. Daan geeft gekozen om een maximale wattag van 15 te gebruiken dat is dus, maximaal 5v en 3a alles daarboven reageert de printplaat niet goed op. Fynn heeft gekozen voor de aansluiting van de stroom voor de ledstrip een [screwterminal](https://www.123-3d.nl/123-3D-Screw-terminal-header-2-way-i4621.html). Dit sluit goed aan bij het idee van Daan. Daan heeft bedacht om een externe 5v 3a adapter te gebruiken met aan de adapter een usb a naar 2 kabels. De 2 kabels die aan de usb a zitten zijn ground en power kabels die worden gemonteerd op de screwterminals die eerder zijn bedacht. We gebruiken voor de aansluiting van de ledstrip de zelfde soort aansluiting als bij de inputs van de printplaat arcade controls alleen dan met 3 pins (ground, power en data) de data trace die gaat naar de processor zodat de ledstrip aangestuurd kan worden. 
+
+Na het maken van de final touches hebben we nog 4 extra adc connectors toegevoegd aangezien dat in de eisen van het project is aangegeven. Hier heeft finn aan gewerkt.
