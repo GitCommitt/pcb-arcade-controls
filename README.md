@@ -79,6 +79,8 @@ Hieronder staan de pins die we gebruiken in het project. Hier hebben Daan en Fyn
 | **48** | VDD2 | `VDD` |
 | **8** | GND | `VSSA` |
 | **23** | GND | `VSS` |
+| **35** | GND | `VSS` |
+| **47** | GND | `VSS` |
 
 ### USB & Debugging
 | Pin | Functie | MCU Pin |
@@ -97,6 +99,28 @@ Hieronder staan de pins die we gebruiken in het project. Hier hebben Daan en Fyn
 | **7** | NRST | `NRST` |
 | **28** | B15 | `PB15` |
 | **44** | BOOT0 | `BOOT0` |
+
+### ADC-ingangen
+| Pin | Functie | MCU Pin |
+| :--- | :--- | :--- |
+| **10** | ADC0 (J44) | `PA0` |
+| **11** | ADC1 (J45) | `PA1` |
+| **12** | ADC2 (J46) | `PA2` |
+| **13** | ADC3 (J47) | `PA3` |
+
+### LED
+| Pin | Functie | MCU Pin |
+| :--- | :--- | :--- |
+| **29** | LED_DATA (J43) | `PA8` |
+
+### Niet gebruikt (no-connect)
+| Pin | MCU Pin |
+| :--- | :--- |
+| **5, 6** | `PF0`, `PF1` |
+| **30, 31** | `PA9`, `PA10` |
+| **38** | `PA15` |
+| **39–43** | `PB3`–`PB7` |
+| **45, 46** | `PB8`, `PB9` |
 
 # Connector type
 
