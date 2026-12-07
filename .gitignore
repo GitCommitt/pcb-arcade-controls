@@ -3,3 +3,4 @@ pcb-arcade-controls/~pcb-arcade-controls.kicad_pro.lck
 backups/
 *.bak
 .history/
+firmware/.metadata
