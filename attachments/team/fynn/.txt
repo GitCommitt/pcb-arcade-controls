@@ -2,6 +2,8 @@ Onderzoek:
 
 Library voor input en een library voor algemene c.
 
+Wij zoeken een library om de input te verwerken voor de knoppen/joysticks om te gebruiken. Als we de goede library kunnen vinden kunnen we ook de inputs uitlezen.
+
 
 
 1. Input-library: LwBTN (knoppen uitlezen)
@@ -12,6 +14,13 @@ Hoe het werkt: je maakt een array met knoppen en geeft die aan de library. Daarn
 
 Waarom hij geschikt is: de hele code is minder dan 500 regels, gebruikt geen dynamisch geheugen en je zet met macro's alleen de functies aan die je nodig hebt. Dat past goed bij een kleine microcontroller zoals de STM32F072.
 
+De repository van de library: 
+
 2. Algemene C-library: newlib-nano
 
 Deze library zit al standard in de IDE, deze kunnen we dus toepassen voor onze omgeving.
+
+
+--------------------------------------------------------------------------------------------------------------------
+
+Dit onderzoek is samen met Kevin gedaan.
