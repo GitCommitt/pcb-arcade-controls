@@ -1,0 +1,109 @@
+Onderzoeksverslag firmware
+Meerdere spelers op een STM32 arcadecontroller
+Naam: Bram Grippeling	Klas: SD3C
+Project: PCBproject	Datum: 14-12-2026
+Opdracht en afbakening
+In dit onderzoek vergelijk ik mogelijke firmware-aanpakken voor het verwerken van invoer van meerdere spelers op een arcadecontroller met een STM32. De IDE en gebruikte libraries worden apart onderzocht; die onderwerpen vallen buiten mijn vergelijking.
+Opdracht uit het keuzedeel: onderzoek minimaal drie softwareoplossingen, vergelijk deze en onderbouw je keuze. Vul de onderdelen hieronder aan met informatie en bronnen die je zelf hebt gecontroleerd.
+1. Aanleiding en projectcontext
+Wat moet de arcadecontroller doen?
+Hij moet hotswapable zijn en kunnen werken voor meerder games
+
+Welke projectgegevens zijn belangrijk?
+2 spelers, hotswapable en hij moet makkelijk te veranderen te zijn.
+
+2. Onderzoeksvraag
+Hoofdvraag
+Welke firmware-aanpak is het meest geschikt om de invoer van meerdere spelers betrouwbaar en met weinig vertraging te verwerken op de STM32-arcadecontroller?
+
+Deelvragen
+1. Hoe kan de firmware bijhouden welke invoer bij welke speler hoort?
+2. Hoe verwerkt de STM32 meerdere gelijktijdige knopindrukken?
+3. Welke uitleesmethode past het best bij de eisen?
+4. Hoe kan foutieve invoer door contactdender worden beperkt?
+5. Hoe worden de gegevens naar het aangesloten apparaat gestuurd?
+
+
+1.1 Deel vraag 1 uitgeschreven
+
+
+
+
+3. Vergelijkingscriteria
+Kies criteria die bij jouw project passen. Geef aan hoe je beoordeelt wat goed genoeg is en waar je die eis vandaan haalt.
+Criterium	Waarom belangrijk?	Gewicht (optioneel)
+Betrouwbaarheid	[Wanneer telt invoer als betrouwbaar?]	[1–5]
+Reactiesnelheid	[Welke vertraging is aanvaardbaar?]	[1–5]
+Gelijktijdige invoer	[Hoeveel inputs/spelers tegelijk?]	[1–5]
+Uitbreidbaarheid	[Moet later een speler/input toegevoegd kunnen worden?]	[1–5]
+Haalbaarheid op de STM32	[Welke grenzen/eisen zijn relevant?]	[1–5]
+
+ 4. Onderzochte firmware-aanpakken
+Beschrijf minimaal drie verschillende aanpakken. Mogelijke richtingen om te onderzoeken zijn periodiek uitlezen (polling), reageren op pinveranderingen (interrupts) en knoppen in een matrix uitlezen. Controleer eerst of elke aanpak past bij het schema en de STM32 op jouw PCB.
+Aanpak 1
+Naam van de aanpak
+[Aanpak 1]
+Hoe werkt deze aanpak?
+[Leg in eigen woorden uit hoe de firmware de spelersinvoer uitleest en verwerkt.]
+
+Voordelen en nadelen voor dit project
+[Koppel je antwoord aan de criteria uit hoofdstuk 3.]
+
+Bewijs uit bronnen of eigen proef
+[Noteer bevindingen, meetresultaten of voorbeelden en verwijs naar bronnummer.]
+
+Aanpak 2
+Naam van de aanpak
+[Aanpak 2]
+Hoe werkt deze aanpak?
+[Leg in eigen woorden uit hoe de firmware de spelersinvoer uitleest en verwerkt.]
+
+Voordelen en nadelen voor dit project
+[Koppel je antwoord aan de criteria uit hoofdstuk 3.]
+
+Bewijs uit bronnen of eigen proef
+[Noteer bevindingen, meetresultaten of voorbeelden en verwijs naar bronnummer.]
+
+Aanpak 3
+Naam van de aanpak
+[Aanpak 3]
+Hoe werkt deze aanpak?
+[Leg in eigen woorden uit hoe de firmware de spelersinvoer uitleest en verwerkt.]
+
+Voordelen en nadelen voor dit project
+[Koppel je antwoord aan de criteria uit hoofdstuk 3.]
+
+Bewijs uit bronnen of eigen proef
+[Noteer bevindingen, meetresultaten of voorbeelden en verwijs naar bronnummer.]
+
+5. Vergelijking
+Vat de bevindingen samen. Licht scores toe; een score zonder uitleg is geen onderbouwing.
+Criterium	Aanpak 1	Aanpak 2	Aanpak 3
+Betrouwbaarheid	[score + korte toelichting]	[score + korte toelichting]	[score + korte toelichting]
+Reactiesnelheid	[score + korte toelichting]	[score + korte toelichting]	[score + korte toelichting]
+Gelijktijdige invoer	[score + korte toelichting]	[score + korte toelichting]	[score + korte toelichting]
+Uitbreidbaarheid	[score + korte toelichting]	[score + korte toelichting]	[score + korte toelichting]
+Haalbaarheid op STM32	[score + korte toelichting]	[score + korte toelichting]	[score + korte toelichting]
+6. Conclusie en keuze
+Welke aanpak kies ik?
+[Noem de gekozen aanpak.]
+Waarom past deze aanpak het best?
+[Onderbouw met de belangrijkste criteria en onderzoeksresultaten. Verwijs naar bronnen of proefresultaten.]
+
+
+Welke nadelen of risico’s houd ik in de gaten?
+[Beschrijf beperkingen en hoe je die tijdens realisatie/testen controleert.]
+
+Wat moet nog worden uitgezocht?
+[Noteer open punten, bijvoorbeeld exacte STM32-mogelijkheden of interface-eisen.]
+
+7. Bronnen
+Gebruik betrouwbare, controleerbare bronnen. Noteer per bron genoeg gegevens om deze terug te vinden en vermeld welke informatie je eruit hebt gebruikt.
+Nr.	Bronvermelding / link	Gebruikt voor
+1	[Auteur/organisatie, titel, datum, URL of document]	[Welke bewering?]
+2	[Auteur/organisatie, titel, datum, URL of document]	[Welke bewering?]
+3	[Auteur/organisatie, titel, datum, URL of document]	[Welke bewering?]
+4	[Auteur/organisatie, titel, datum, URL of document]	[Welke bewering?]
+5	[Auteur/organisatie, titel, datum, URL of document]	[Welke bewering?]
+
+Invultip: vervang alle tekst tussen vierkante haken. Controleer de projectdetails met het schema en de opdracht voordat je je conclusie definitief maakt.
