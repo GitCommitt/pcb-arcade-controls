@@ -24,8 +24,35 @@ Deelvragen
 5. Hoe worden de gegevens naar het aangesloten apparaat gestuurd?
 
 
-1.1 Deel vraag 1 uitgeschreven
+1.1 Fysieke Zonering
 
+Bij deze optie wordt de matrix opgedeeld in vaste rijen voor Speler 1 en Speler 2; zo worden bijvoorbeeld rij 1 tot en met 4 toegewezen aan Speler 1, en rij 5 tot en met 8 aan Speler 2. Het voordeel hiervan is dat de code relatief eenvoudig te schrijven en snel leesbaar is voor de microcontroller. Daarnaast kunnen er geen elektrische storingen (cross-player ghosting) ontstaan, omdat de signalen van beide spelers volledig gescheiden blijven. Daar staat tegenover dat deze methode veel minder flexibel is dan de andere opties, omdat vooraf vaststaat welke aansluitingen bij welke speler horen.
+
+1.2 Dynamische Mapping (Dynamic Mapping)
+
+Bij deze methode wordt de koppeling bepaald via een keymap (opzoektabel) die wij zelf instellen in het geheugen van de chip. Hierbij leggen we bijvoorbeeld vast dat de knop op rij 2, kolom 4 gekoppeld is aan een specifieke actie. Dit maakt het hot-swappen van onderdelen veel flexibeler en overzichtelijker om in de software te verwerken. Het nadeel hiervan is dat er een aparte instelmodus (Learn Mode) nodig is en dat de gegevens in het interne Flash-geheugen van de chip moeten worden opgeslagen. Wanneer de indeling verandert, moet de configuratie op de chip opnieuw via deze Learn Mode worden ingesteld.
+
+1.3 USB Composite HID
+
+Bij deze aanpak wordt gebruikgemaakt van twee aparte HID-interfaces voor de twee spelers, die via één USB-verbinding data naar de pc of console sturen. Het systeem herkent hierdoor twee afzonderlijke controllers (één per speler), wat de verwerking van de invoer bevordert en zorgt voor een snelle reactietijd zonder conflicten tussen de spelers. Het nadeel van deze optie is dat er een complexe USB-descriptor moet worden geschreven om dit goed in de firmware te kunnen configureren.
+
+
+2.1
+2.2
+2.3
+
+
+3.1
+3.2
+3.3
+
+4.1
+4.2
+4.3
+
+5.1
+5.2
+5.3
 
 
 
