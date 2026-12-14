@@ -37,9 +37,26 @@ Bij deze methode wordt de koppeling bepaald via een keymap (opzoektabel) die wij
 Bij deze aanpak wordt gebruikgemaakt van twee aparte HID-interfaces voor de twee spelers, die via één USB-verbinding data naar de pc of console sturen. Het systeem herkent hierdoor twee afzonderlijke controllers (één per speler), wat de verwerking van de invoer bevordert en zorgt voor een snelle reactietijd zonder conflicten tussen de spelers. Het nadeel van deze optie is dat er een complexe USB-descriptor moet worden geschreven om dit goed in de firmware te kunnen configureren.
 
 
-2.1
-2.2
-2.3
+
+
+
+
+
+
+
+
+2.1 Bitmasking via Port Reading
+
+Bij bitmasking wordt er, in plaats van 32 losse variabelen, gebruikgemaakt van één enkel 32-bits getal. Je kunt dit zien als 32 posities (bit 0 tot en met 31) binnen dat getal. Wanneer er een knop wordt ingedrukt, geeft de bijbehorende bit met een 1 of een 0 aan of deze is ingedrukt (pressed) of niet (not pressed). De voordelen hiervan zijn dat het erg zuinig omgaat met het beperkte werkgeheugen en dat de processor snelle vergelijkingen kan maken met behulp van bitwise-bewerkingen. Hierdoor ziet de chip direct welke knoppen zijn veranderd.
+
+
+2.2  Contactdender-filtering zonder vertaging(Eager Debouncing)
+
+Bij eager debouncing registreert de chip direct de eerste knopindruk, waardoor er weinig tot geen vertraging zit in de reactie. De chip reageert dus meteen zodra het signaal verandert, waardoor je in het spel direct springt of aanvalt. De firmware wordt zo ingesteld dat hij verdere trillingen gedurende een specifieke tijd negeert. Deze tijd kan door de programmeur per knop worden ingesteld; knop A1 kan dus een andere debounce time hebben dan knop A2. Het voordeel hiervan is dat er nauwelijks sprake is van input lag en dat alle knoppen onafhankelijk van elkaar werken. Het nadeel is dat er per knop een aparte timer in een array moet worden bijgehouden, wat meer werkgeheugen kost en voor extra rekenwerk kan zorgen.
+
+
+2.3 NKRO USB HID Rapportage (Full N-Key Rollover)
+
 
 
 3.1
