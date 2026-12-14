@@ -62,7 +62,7 @@ In plaats van een standaard USB-toetsenbordprotocol gebruikt de firmware een Gam
 
 
 
-3.1 Directe register-uitlezing (IDR)ss
+3.1 Directe register-uitlezing (IDR)
 
 Deze methode past het beste bij onze hardware, omdat we werken met een 8×4 matrix met diodes die hierdoor zeer snel uitgelezen kan worden. Daarnaast sluit dit goed aan bij onze prestatie-eisen: de STM32F072 draait op 48 MHz en door direct het IDR-register uit te lezen — in plaats van 32 losse ReadPin-functies aan te roepen — haalt de microcontroller de volledige matrixstatus razendsnel binnen.
 
@@ -74,9 +74,23 @@ Deze techniek sluit goed aan bij de gewenste gebruikerservaring en de eisen van 
 
 Dynamic Mapping past het beste bij onze hot-swappable eis. Doordat er diodes op onze PCB zitten, hoeven we ons geen zorgen te maken over ghosting. We kunnen de uint32_t-bitmask hierdoor veilig koppelen aan een Dynamic Mapping-tabel, zodat gebruikers hun knoppen en joysticks heel gemakkelijk en vrij kunnen hot-swappen. Vervolgens worden de gescheiden invoerdata via USB Composite HID als twee losse controllers naar het besturingssysteem gestuurd.
 
-4.1
-4.2
-4.3
+
+
+
+4.1 Eager Debouncing + cooldown
+
+Eager Debouncing zorgt ervoor dat de reactie heel snel is en er weinig tot geen input lag optreedt, wat erg fijn is voor snelle arcadespellen. Bij elke knop kan een eigen instelling worden gekozen, en ook de afkoelperiode (cooldown period) kan per knop of connector worden aangepast. De voordelen zijn dat deze manier van contactdender-filtering erg snel werkt en dat elke connector afzonderlijk kan worden ingesteld. De nadelen daarentegen zijn dat er door de directe aanname van een indruk ook een foutieve invoer (misinput) kan ontstaan door elektrische ruis (noise), wat de chip dan als een echte druk registreert. Daarnaast vereist elke aanpasbare knop een eigen timer in het geheugen, wat extra werkgeheugen kost.
+
+4.2 Defer Debouncing
+
+Defer Debouncing is een techniek waarbij de chip niet direct reageert als een knopstatus verandert, maar eerst wacht tot er een stabiel signaal is. Pas wanneer het signaal stabiel is geweest, past de firmware de knopstatus aan; hetzelfde geldt wanneer de knop weer wordt losgelaten. De voordelen van deze vorm van contactdender-filtering zijn dat het zeer betrouwbaar is en eenvoudig te implementeren, doordat je zelf de teller of wachttijd kunt instellen. Het nadeel is dat deze methode altijd een kleine vaste vertraging nodig heeft om contactdender weg te filteren.
+
+4.3 Vertical Counter
+
+In plaats van 32 losse variabelen voor de connectoren te gebruiken, maakt een Vertical Counter gebruik van bitmasks en bitwise-bewerkingen. Hierdoor heb je maar één variabele nodig in plaats van 32 losse, die de firmware opslaat in een uint32_t. Bij elke scan slaat de firmware de status op en pas na bijvoorbeeld 5 opeenvolgende stabiele scans wordt de definitieve knopstatus aangepast om verkeerde invoer te voorkomen. De voordelen hierbij zijn dat alle 32 connectoren tegelijkertijd op de chip worden verwerkt in plaats van 32 losse variabelen, en dat het heel snel en zuinig is met het RAM-geheugen. De nadelen zijn dat het complexere firmware vereist doordat er bitwise-operatoren moeten worden gebruikt, en dat het net zoals Defer Debouncing een vaste vertraging (delay time) heeft.
+
+
+
 
 5.1
 5.2
