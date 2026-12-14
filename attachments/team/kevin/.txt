@@ -3,3 +3,12 @@ https://github.com/MaJerle/lwbtn
 dit is de library voor de input.
 
 LwBTN regelt debouncing en herkent klikken, dubbelklikken en lang indrukken via één callback. Lichtgewicht, zonder dynamisch geheugen.
+
+
+voordelen: minder eigen code dus debuincing, klikken, dubbelklikken en lang indrukken je hoeft geen timers zelf te schrijven.
+           het is veilig voor kleine chip want het gebruikt geen dynamische geheugen.
+           je kan per knop instellen terwijl het programma draait.
+
+nadelen: je moet zelf een tijdbron aan geven.
+         pinnen en uitlezen doe je nog steeds zelf.
+         
