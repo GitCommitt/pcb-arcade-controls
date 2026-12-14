@@ -1,0 +1,5 @@
+https://github.com/MaJerle/lwbtn
+
+dit is de library voor de input.
+
+LwBTN regelt debouncing en herkent klikken, dubbelklikken en lang indrukken via één callback. Lichtgewicht, zonder dynamisch geheugen.
