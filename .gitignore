@@ -4,3 +4,11 @@ backups/
 *.bak
 .history/
 firmware/.metadata
+
+# LibreOffice/Office lock-bestanden
+.~lock*
+~$*
+
+# Gecompileerde firmware (wordt door GitHub Actions gebouwd)
+firmware/qmk/*.bin
+firmware/qmk/*.hex
