@@ -57,11 +57,22 @@ Bij eager debouncing registreert de chip direct de eerste knopindruk, waardoor e
 
 2.3 NKRO USB HID Rapportage (Full N-Key Rollover)
 
+In plaats van een standaard USB-toetsenbordprotocol gebruikt de firmware een Gamepad HID Report met een vaste bit-array. Elke knop heeft hierin zijn eigen vaste bitpositie binnen een USB-pakket, dat met een reactietijd van 1 ms wordt verstuurd. De voordelen hiervan zijn dat er geen ghosting of invoerverlies kan plaatsvinden omdat elke knop een eigen vaste plek heeft, en dat de vaste pakketgrootte zorgt voor een snelle reactietijd van maximaal 1 ms. Het nadeel is dat de opbouw in de USB-descriptor exact moet overeenkomen met de C-code; anders klopt de bitlengte niet en werken de knoppen verkeerd.
 
 
-3.1
-3.2
-3.3
+
+
+3.1 Directe register-uitlezing (IDR)ss
+
+Deze methode past het beste bij onze hardware, omdat we werken met een 8×4 matrix met diodes die hierdoor zeer snel uitgelezen kan worden. Daarnaast sluit dit goed aan bij onze prestatie-eisen: de STM32F072 draait op 48 MHz en door direct het IDR-register uit te lezen — in plaats van 32 losse ReadPin-functies aan te roepen — haalt de microcontroller de volledige matrixstatus razendsnel binnen.
+
+3.2 Eager Debouncing
+
+Deze techniek sluit goed aan bij de gewenste gebruikerservaring en de eisen van ons project, omdat er weinig tot geen input lag merkbaar is. Eager Debouncing geeft de eerste knopindruk namelijk direct door en negeert vervolgens eventuele contacttrillingen (bounces) binnen een ingestelde tijd die in de firmware voor de knoppen is vastgelegd.
+
+3.3 Dynamic Mapping + USB Composite HID
+
+Dynamic Mapping past het beste bij onze hot-swappable eis. Doordat er diodes op onze PCB zitten, hoeven we ons geen zorgen te maken over ghosting. We kunnen de uint32_t-bitmask hierdoor veilig koppelen aan een Dynamic Mapping-tabel, zodat gebruikers hun knoppen en joysticks heel gemakkelijk en vrij kunnen hot-swappen. Vervolgens worden de gescheiden invoerdata via USB Composite HID als twee losse controllers naar het besturingssysteem gestuurd.
 
 4.1
 4.2
