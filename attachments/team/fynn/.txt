@@ -1,0 +1,17 @@
+Onderzoek:
+
+Library voor input en een library voor algemene c.
+
+
+
+1. Input-library: LwBTN (knoppen uitlezen)
+
+Wat het is: een lichtgewicht knoppen-library voor embedded systemen, geschreven in C (C11). Hij werkt op elk platform, zolang je een tijdbron in milliseconden aanlevert. In STM32 is dat gewoon HAL_GetTick().
+
+Hoe het werkt: je maakt een array met knoppen en geeft die aan de library. Daarnaast schrijf je zelf nog twee functies: één die de knopstatus leest en één die reageert op events. De library geeft je dan zelf events door, zoals indrukken, loslaten, klikken en ingedrukt houden. Een knop telt pas als 'actief' als de debounce-tijd voorbij is. Je hoeft debounce dus niet zelf te programmeren.
+
+Waarom hij geschikt is: de hele code is minder dan 500 regels, gebruikt geen dynamisch geheugen en je zet met macro's alleen de functies aan die je nodig hebt. Dat past goed bij een kleine microcontroller zoals de STM32F072.
+
+2. Algemene C-library: newlib-nano
+
+Deze library zit al standard in de IDE, deze kunnen we dus toepassen voor onze omgeving.
