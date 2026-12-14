@@ -140,6 +140,43 @@ De kabel die het uiteindelijk gaan worden zijn de [JST XH male / Quick-Connect W
 
 Wij gaan een matrix gebruiken in ons prinplaat ontwerp, aangezien dit super handig en overzichtelijk is voor het pin gebruik van de pins op de processor. De matrix houd in dat de data en ground pins van de connectors worden samengevoegd zogeheten een matrix. Hierdoor hebben we inplaats van 24 pins maar 10 pins nodig. De verhouding van de matrix is 4 x 6 dat zijn dus 4 rows en 6 columns. Hierdoor hebben wij dus meer mogelijkheden om andere dingen toe te voegen zoals een led strip of andere componenten.
 
+
+## Firmware (QMK)
+
+De firmware staat in `firmware/qmk/arcade_controller`.
+
+### Installeren
+
+1. Installeer [QMK MSYS](https://msys.qmk.fm) en open daarna **QMK MSYS** vanuit het startmenu.
+
+2. Installeer QMK (eenmalig, duurt even). Beantwoord vragen met `y`:
+   ```
+   qmk setup
+   ```
+
+3. Haal de laatste versie van de repo binnen (in je repo-map):
+   ```
+   git pull
+   ```
+
+4. Kopieer de firmware naar QMK. Pas het pad aan naar waar jouw repo staat:
+   ```
+   cp -r "/c/PAD/NAAR/pcb-arcade-controls/firmware/qmk/arcade_controller" ~/qmk_firmware/keyboards/
+   ```
+   > In QMK MSYS schrijf je Windows-paden zo: `C:\School\...` wordt `/c/School/...`. Zet het pad tussen aanhalingstekens als er spaties in staan.
+
+5. Compileer de firmware:
+   ```
+   qmk compile -kb arcade_controller -km via
+   ```
+   Gelukt als je onderaan `[OK]` ziet en er een `arcade_controller_via.bin` in je `qmk_firmware`-map staat.
+
+### Flashen
+
+Houd de **BOOT-knop** ingedrukt, steek de USB-kabel in en voer uit:
+```
+qmk flash -kb arcade_controller -km via
+```
 # Process
 
 We zijn begonnen als een team met het bedenken van een strak plan om dit project zo goed en het soepelst mogelijk kan laten verlopen. We zijn eerst begonnen met de verdeling van de taken. In de PCB ontwerp periode zijn de volgende taken verdeelt. Fynn, Nathan en Kevin hebben de taken gekregen van het PCB ontwerp te creeren en dan ook gelijk in Kicad te verwerken. Daan en Bram hebben de taak gekregen om te kijken wat de beste opties zijn voor het gebruik van de pins. Hiermee word bedoeld van welke pins op de processor gebruikt worden voor data zodat het knoppen en joysticks goed gaan comminuceren met de processor. 
