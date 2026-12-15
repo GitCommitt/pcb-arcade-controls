@@ -16,7 +16,7 @@ Opdracht uit het keuzedeel: onderzoek minimaal drie softwareoplossingen, vergeli
 
 Wat moet de arcadecontroller doen?
 
-Hij moet hotswapable zijn en kunnen werken voor meerder games
+Hij moet hotswapable zijn en kunnen werken voor meerdere games
 
 
 
@@ -396,21 +396,27 @@ Wat moet nog worden uitgezocht?
 
 
 
-7\. Bronnen
 
-Gebruik betrouwbare, controleerbare bronnen. Noteer per bron genoeg gegevens om deze terug te vinden en vermeld welke informatie je eruit hebt gebruikt.
+Bronnenlijst
 
-Nr.	Bronvermelding / link	Gebruikt voor
-
-1	\[Auteur/organisatie, titel, datum, URL of document]	\[Welke bewering?]
-
-2	\[Auteur/organisatie, titel, datum, URL of document]	\[Welke bewering?]
-
-3	\[Auteur/organisatie, titel, datum, URL of document]	\[Welke bewering?]
-
-4	\[Auteur/organisatie, titel, datum, URL of document]	\[Welke bewering?]
-
-5	\[Auteur/organisatie, titel, datum, URL of document]	\[Welke bewering?]
+• Compuphase. (z.d.). Debouncing switches with vertical counters. Geraadpleegd op 15 december 2026, van compuphase.com
+• Deskthority Wiki. (z.d.). Rollover, blocking and ghosting. Geraadpleegd op 15 december 2026, van deskthority.net
+• Ganssle, J. (2008). A Guide to Debouncing [PDF]. The Ganssle Group. Geraadpleegd op 15 december 2026, van ganssle.com
+• GP2040-CE. (z.d.-a). Hotkeys & SOCD Modes. Geraadpleegd op 15 december 2026, van gp2040-ce.info
+• GP2040-CE. (z.d.-b). Settings & Polling Rate Documentation. Geraadpleegd op 15 december 2026, van gp2040-ce.info
+• GP2040-CE. (z.d.-c). Usage & Input Modes (XInput, HID, Keyboard). Geraadpleegd op 15 december 2026, van gp2040-ce.info
+• Microsoft. (2023). Descriptors on Composite USB Devices. Microsoft Learn. Geraadpleegd op 15 december 2026, van microsoft.com
+• QMK Firmware. (z.d.-a). Debounce API & Debounce Types. Geraadpleegd op 15 december 2026, van qmk.fm
+• QMK Firmware. (z.d.-b). Keymap Overview. Geraadpleegd op 15 december 2026, van qmk.fm
+• QMK Firmware. (z.d.-c). N-Key Rollover (NKRO) Explanation. Geraadpleegd op 15 december 2026, van qmk.fm
+• QMK Firmware. (z.d.-d). Understanding QMK: Matrix Scanning. Geraadpleegd op 15 december 2026, van qmk.fm
+• STMicroelectronics. (2016). AN4061: EEPROM emulation in STM32F0xx microcontrollers [Application Note, PDF]. Geraadpleegd op 15 december 2026, van st.com
+• STMicroelectronics. (2017). STM32F072C8 / STM32F072CB Datasheet: ARM-based 32-bit MCU [PDF]. Geraadpleegd op 15 december 2026, van st.com
+• STMicroelectronics. (2017). RM0091: STM32F0x1/STM32F0x2/STM32F0x8 advanced ARM-based 32-bit MCUs Reference Manual [PDF]. Geraadpleegd op 15 december 2026, van st.com
+• TinyUSB. (z.d.-a). HID Composite Device Example Documentation. Geraadpleegd op 15 december 2026, van tinyusb.org
+• TinyUSB. (z.d.-b). TinyUSB Device Stack Documentation. Geraadpleegd op 15 december 2026, van tinyusb.org
+• USB Implementers Forum. (2001). Device Class Definition for Human Interface Devices (HID) Version 1.11 [PDF]. Geraadpleegd op 15 december 2026, van usb.org
+• USB Implementers Forum. (2023). HID Usage Tables for Universal Serial Bus (USB) Version 1.5 [PDF]. Geraadpleegd op 15 december 2026, van usb.org
 
 
 
