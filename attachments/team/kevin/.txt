@@ -11,4 +11,7 @@ voordelen: minder eigen code dus debuincing, klikken, dubbelklikken en lang indr
 
 nadelen: je moet zelf een tijdbron aan geven.
          pinnen en uitlezen doe je nog steeds zelf.
+
+
+Dit onderzoek is samen met Fynn gedaan.
          
