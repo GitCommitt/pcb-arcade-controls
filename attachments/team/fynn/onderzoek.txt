@@ -14,7 +14,7 @@ Hoe het werkt: je maakt een array met knoppen en geeft die aan de library. Daarn
 
 Waarom hij geschikt is: de hele code is minder dan 500 regels, gebruikt geen dynamisch geheugen en je zet met macro's alleen de functies aan die je nodig hebt. Dat past goed bij een kleine microcontroller zoals de STM32F072.
 
-De repository van de library: 
+De repository van de library: https://github.com/MaJerle/lwbtn
 
 2. Algemene C-library: newlib-nano
 
