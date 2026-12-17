@@ -140,6 +140,43 @@ De kabel die het uiteindelijk gaan worden zijn de [JST XH male / Quick-Connect W
 
 Wij gaan een matrix gebruiken in ons prinplaat ontwerp, aangezien dit super handig en overzichtelijk is voor het pin gebruik van de pins op de processor. De matrix houd in dat de data en ground pins van de connectors worden samengevoegd zogeheten een matrix. Hierdoor hebben we inplaats van 24 pins maar 10 pins nodig. De verhouding van de matrix is 4 x 6 dat zijn dus 4 rows en 6 columns. Hierdoor hebben wij dus meer mogelijkheden om andere dingen toe te voegen zoals een led strip of andere componenten.
 
+
+## Firmware (QMK)
+
+De firmware staat in `firmware/qmk/arcade_controller`.
+
+### Installeren
+
+1. Installeer [QMK MSYS](https://msys.qmk.fm) en open daarna **QMK MSYS** vanuit het startmenu.
+
+2. Installeer QMK (eenmalig, duurt even). Beantwoord vragen met `y`:
+   ```
+   qmk setup
+   ```
+
+3. Haal de laatste versie van de repo binnen (in je repo-map):
+   ```
+   git pull
+   ```
+
+4. Kopieer de firmware naar QMK. Pas het pad aan naar waar jouw repo staat:
+   ```
+   cp -r "/c/PAD/NAAR/pcb-arcade-controls/firmware/qmk/arcade_controller" ~/qmk_firmware/keyboards/
+   ```
+   > In QMK MSYS schrijf je Windows-paden zo: `C:\School\...` wordt `/c/School/...`. Zet het pad tussen aanhalingstekens als er spaties in staan.
+
+5. Compileer de firmware:
+   ```
+   qmk compile -kb arcade_controller -km via
+   ```
+   Gelukt als je onderaan `[OK]` ziet en er een `arcade_controller_via.bin` in je `qmk_firmware`-map staat.
+
+### Flashen
+
+Houd de **BOOT-knop** ingedrukt, steek de USB-kabel in en voer uit:
+```
+qmk flash -kb arcade_controller -km via
+```
 # Process
 
 We zijn begonnen als een team met het bedenken van een strak plan om dit project zo goed en het soepelst mogelijk kan laten verlopen. We zijn eerst begonnen met de verdeling van de taken. In de PCB ontwerp periode zijn de volgende taken verdeelt. Fynn, Nathan en Kevin hebben de taken gekregen van het PCB ontwerp te creeren en dan ook gelijk in Kicad te verwerken. Daan en Bram hebben de taak gekregen om te kijken wat de beste opties zijn voor het gebruik van de pins. Hiermee word bedoeld van welke pins op de processor gebruikt worden voor data zodat het knoppen en joysticks goed gaan comminuceren met de processor. 
@@ -193,6 +230,12 @@ De doelen voor sprint 2 zijn de volgende dingen. We wilden het printlaat ontwerp
 Fynn is begonnen met het maken van de ledstrip die er op gemonteerd moet gaan worden. Hij heeft dit opgezocht op internet. Fynn en Daan zijn hier over gaan denken en realiseren. Fynn realiseerde het ontwerp en ik bedacht wat het beste en het handigste is voor normaal gebruik. Daan geeft gekozen om een maximale wattag van 15 te gebruiken dat is dus, maximaal 5v en 3a alles daarboven reageert de printplaat niet goed op. Fynn heeft gekozen voor de aansluiting van de stroom voor de ledstrip een [screwterminal](https://www.123-3d.nl/123-3D-Screw-terminal-header-2-way-i4621.html). Dit sluit goed aan bij het idee van Daan. Daan heeft bedacht om een externe 5v 3a [adapter](https://www.action.com/nl-nl/p/3224684/sologic-wandlader-usb-a/) te gebruiken met aan de adapter een [USB A naar 2 kabels](https://www.amazon.com/dp/B0CHVM39WL?plpRedirect=mhFallback&ref=clp_cat_related_p_0). De 2 kabels die aan de usb a zitten zijn ground en power kabels die worden gemonteerd op de screwterminals die eerder zijn bedacht. We gebruiken voor de aansluiting van de ledstrip de zelfde soort aansluiting als bij de inputs van de printplaat arcade controls alleen dan met 3 pins (ground, power en data) de data trace die gaat naar de processor zodat de ledstrip aangestuurd kan worden ([bekijk](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/sprints/spint-2/pcb.png)). 
 
 Na het maken van de final touches hebben we nog 4 extra adc connectors toegevoegd aangezien dat in de eisen van het project is aangegeven. Hier heeft finn aan gewerkt ([bekijk](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/sprints/spint-2/pcb.png)).
+
+Daan en Fynn hebben de bestellijst bestel. Hiervoor moesten we veel finaciele zaken doen. We moesten alle facturen goed documenteren en doorsturen naar de financiele afdeling. Uiteindelijk is de bestellijst dit geworden [(Bekijk)](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/Opdracht%20Files/Bestellijst%20arcade-controller.xlsx). 
+
+Daan heeft ook een onderdelen lijst gemaakt van wat er nodig is op de printplaat en de knoppen [(Bekijk)](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/Opdracht%20Files/Componenten%20PCB-bord.xlsx). Hierin is bij te houden welke componenten we gebruiken en wat voor soort dingen er in dit project plaatsvinden.
+
+Iedereen is ook bezig met een verdieping software onderzoek maken wat we kunnen gaan gebruiken bij het programmeren en solderen van de printplaat. Daan en Nathan zijn begonnen over een onderzoek naar welke software wij het best kunnen gebruiken in onze situatie deze is te vinden in [Daan map](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/team/daan) & [Nathan map](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/team/nathan). Ook Fynn en Kevin zijn een onderzoek gestart naar welke libraries we het best kunnen gebruiken en hoe we het kunnen gebruiken deze zijn te vinden in [Fynn map](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/team/fynn) & [Kevin map](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/attachments/team/kevin). Bram is heeft een onderzoek gestart naar hoe je voor 2 player de printplaat kan laten werken en hoe je dit programmeert dit onderzoek is ook te vinden in [Bram map](https://github.com/GitCommitt/pcb-arcade-controls/tree/main/attachments/team/bram).
 
 
 ## Sprint 3 ↗️
