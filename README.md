@@ -242,8 +242,8 @@ Iedereen is ook bezig met een verdieping software onderzoek maken wat we kunnen 
 
 ### Doelen
 
-In deze sprint zijn onze doelen om een planning te maken voor onze firmware voorbereiding. Het plan is dat iedereen volgens het examen beoordelingsdossier de delen maken die er worden gevraagd bij de examen beoordeling. Hiervoor gaat iedereen werken aan de volgende delen: Deel 1 - Softwareonderzoek, Deel 2 - Leertraject en Smart-doelen. Tijdens de sprint word het logboek (readme) ook bijgewerkt. 
+In deze sprint zijn onze doelen om een planning te maken voor onze firmware voorbereiding. Het plan is dat iedereen volgens het examen beoordelingsdossier de delen maken die er worden gevraagd bij de examen beoordeling. Hiervoor gaat iedereen werken aan de volgende: Deel 2 - Leertraject en Smart-doelen. Tijdens de sprint word het logboek (readme) ook bijgewerkt.  Ook moet  de firmware geschreven worden.
 
 ### Aanpak
 
-...
+Daan is begonnen in WMK MSYS met het maken van een setup. In de terminal typ je (qmk new-keyboard). Als je die commando hebt ingevoerd dan gaat het programma de volgende vragen stellen. Keyboard Name: arcade_controller, Attribution: Maker, Pick Base Layout: none of the above, Using a Development Board?: n, Microcontroller: STM32F072. 
