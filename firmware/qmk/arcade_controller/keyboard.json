@@ -1,358 +1,64 @@
 {
-    "manufacturer": "Mediacollege",
-    "keyboard_name": "Arcade Controller",
-    "maintainer": "fynntervoort",
-    "processor": "STM32F072",
+    "manufacturer": "Daan Pronk",
+    "keyboard_name": "arcade_controller",
+    "maintainer": "Daan Pronk",
     "bootloader": "stm32-dfu",
-    "usb": {
-        "vid": "0x464E",
-        "pid": "0x4143",
-        "device_version": "1.0.0"
-    },
-    "build": {
-        "lto": true,
-        "debounce_type": "sym_eager_pk"
-    },
     "diode_direction": "COL2ROW",
-    "matrix_pins": {
-        "cols": [
-            "A4",
-            "A5",
-            "A6",
-            "A7",
-            "B0",
-            "B1",
-            "B2",
-            "B10"
-        ],
-        "rows": [
-            "B11",
-            "B12",
-            "B13",
-            "B14"
-        ]
-    },
     "features": {
         "bootmagic": true,
         "extrakey": true,
         "mousekey": true,
-        "joystick": true,
-        "nkro": true,
-        "rgblight": true
+        "nkro": true
     },
-    "bootmagic": {
-        "matrix": [
-            0,
-            4
-        ]
+    "matrix_pins": {
+        "cols": ["A4", "A5", "A6", "A7", "B0", "B1", "B2", "B10"],
+        "rows": ["B11", "B12", "B13", "B14"]
     },
-    "ws2812": {
-        "pin": "A8",
-        "driver": "pwm"
-    },
-    "rgblight": {
-        "driver": "ws2812",
-        "led_count": 30,
-        "max_brightness": 200,
-        "sleep": true,
-        "animations": {
-            "breathing": true,
-            "rainbow_mood": true,
-            "rainbow_swirl": true,
-            "static_gradient": true
-        }
+    "processor": "STM32F072",
+    "url": "https://github.com/GitCommitt/pcb-arcade-controls",
+    "usb": {
+        "device_version": "1.0.0",
+        "pid": "0x0001",
+        "vid": "0x4450"
     },
     "layouts": {
         "LAYOUT": {
             "layout": [
-                {
-                    "label": "P1 Up",
-                    "matrix": [
-                        0,
-                        0
-                    ],
-                    "x": 1,
-                    "y": 0
-                },
-                {
-                    "label": "P1 Down",
-                    "matrix": [
-                        0,
-                        1
-                    ],
-                    "x": 1,
-                    "y": 2
-                },
-                {
-                    "label": "P1 Left",
-                    "matrix": [
-                        0,
-                        2
-                    ],
-                    "x": 0,
-                    "y": 1
-                },
-                {
-                    "label": "P1 Right",
-                    "matrix": [
-                        0,
-                        3
-                    ],
-                    "x": 2,
-                    "y": 1
-                },
-                {
-                    "label": "P1 Start",
-                    "matrix": [
-                        0,
-                        4
-                    ],
-                    "x": 0,
-                    "y": 3.5
-                },
-                {
-                    "label": "P1 Coin",
-                    "matrix": [
-                        0,
-                        5
-                    ],
-                    "x": 1,
-                    "y": 3.5
-                },
-                {
-                    "label": "P1 Extra 1",
-                    "matrix": [
-                        0,
-                        6
-                    ],
-                    "x": 2,
-                    "y": 3.5
-                },
-                {
-                    "label": "P1 Extra 2",
-                    "matrix": [
-                        0,
-                        7
-                    ],
-                    "x": 3,
-                    "y": 3.5
-                },
-                {
-                    "label": "P1 Button 1",
-                    "matrix": [
-                        1,
-                        0
-                    ],
-                    "x": 3.5,
-                    "y": 0.5
-                },
-                {
-                    "label": "P1 Button 2",
-                    "matrix": [
-                        1,
-                        1
-                    ],
-                    "x": 4.5,
-                    "y": 0.5
-                },
-                {
-                    "label": "P1 Button 3",
-                    "matrix": [
-                        1,
-                        2
-                    ],
-                    "x": 5.5,
-                    "y": 0.5
-                },
-                {
-                    "label": "P1 Button 4",
-                    "matrix": [
-                        1,
-                        3
-                    ],
-                    "x": 6.5,
-                    "y": 0.5
-                },
-                {
-                    "label": "P1 Button 5",
-                    "matrix": [
-                        1,
-                        4
-                    ],
-                    "x": 3.5,
-                    "y": 1.5
-                },
-                {
-                    "label": "P1 Button 6",
-                    "matrix": [
-                        1,
-                        5
-                    ],
-                    "x": 4.5,
-                    "y": 1.5
-                },
-                {
-                    "label": "P1 Button 7",
-                    "matrix": [
-                        1,
-                        6
-                    ],
-                    "x": 5.5,
-                    "y": 1.5
-                },
-                {
-                    "label": "P1 Button 8",
-                    "matrix": [
-                        1,
-                        7
-                    ],
-                    "x": 6.5,
-                    "y": 1.5
-                },
-                {
-                    "label": "P2 Up",
-                    "matrix": [
-                        2,
-                        0
-                    ],
-                    "x": 9,
-                    "y": 0
-                },
-                {
-                    "label": "P2 Down",
-                    "matrix": [
-                        2,
-                        1
-                    ],
-                    "x": 9,
-                    "y": 2
-                },
-                {
-                    "label": "P2 Left",
-                    "matrix": [
-                        2,
-                        2
-                    ],
-                    "x": 8,
-                    "y": 1
-                },
-                {
-                    "label": "P2 Right",
-                    "matrix": [
-                        2,
-                        3
-                    ],
-                    "x": 10,
-                    "y": 1
-                },
-                {
-                    "label": "P2 Start",
-                    "matrix": [
-                        2,
-                        4
-                    ],
-                    "x": 8,
-                    "y": 3.5
-                },
-                {
-                    "label": "P2 Coin",
-                    "matrix": [
-                        2,
-                        5
-                    ],
-                    "x": 9,
-                    "y": 3.5
-                },
-                {
-                    "label": "P2 Extra 1",
-                    "matrix": [
-                        2,
-                        6
-                    ],
-                    "x": 10,
-                    "y": 3.5
-                },
-                {
-                    "label": "P2 Extra 2",
-                    "matrix": [
-                        2,
-                        7
-                    ],
-                    "x": 11,
-                    "y": 3.5
-                },
-                {
-                    "label": "P2 Button 1",
-                    "matrix": [
-                        3,
-                        0
-                    ],
-                    "x": 11.5,
-                    "y": 0.5
-                },
-                {
-                    "label": "P2 Button 2",
-                    "matrix": [
-                        3,
-                        1
-                    ],
-                    "x": 12.5,
-                    "y": 0.5
-                },
-                {
-                    "label": "P2 Button 3",
-                    "matrix": [
-                        3,
-                        2
-                    ],
-                    "x": 13.5,
-                    "y": 0.5
-                },
-                {
-                    "label": "P2 Button 4",
-                    "matrix": [
-                        3,
-                        3
-                    ],
-                    "x": 14.5,
-                    "y": 0.5
-                },
-                {
-                    "label": "P2 Button 5",
-                    "matrix": [
-                        3,
-                        4
-                    ],
-                    "x": 11.5,
-                    "y": 1.5
-                },
-                {
-                    "label": "P2 Button 6",
-                    "matrix": [
-                        3,
-                        5
-                    ],
-                    "x": 12.5,
-                    "y": 1.5
-                },
-                {
-                    "label": "P2 Button 7",
-                    "matrix": [
-                        3,
-                        6
-                    ],
-                    "x": 13.5,
-                    "y": 1.5
-                },
-                {
-                    "label": "P2 Button 8",
-                    "matrix": [
-                        3,
-                        7
-                    ],
-                    "x": 14.5,
-                    "y": 1.5
-                }
+                {"matrix": [0, 0], "x": 0, "y": 0},
+                {"matrix": [0, 1], "x": 1, "y": 0},
+                {"matrix": [0, 2], "x": 2, "y": 0},
+                {"matrix": [0, 3], "x": 3, "y": 0},
+                {"matrix": [0, 4], "x": 4, "y": 0},
+                {"matrix": [0, 5], "x": 5, "y": 0},
+                {"matrix": [0, 6], "x": 6, "y": 0},
+                {"matrix": [0, 7], "x": 7, "y": 0},
+
+                {"matrix": [1, 0], "x": 0, "y": 1},
+                {"matrix": [1, 1], "x": 1, "y": 1},
+                {"matrix": [1, 2], "x": 2, "y": 1},
+                {"matrix": [1, 3], "x": 3, "y": 1},
+                {"matrix": [1, 4], "x": 4, "y": 1},
+                {"matrix": [1, 5], "x": 5, "y": 1},
+                {"matrix": [1, 6], "x": 6, "y": 1},
+                {"matrix": [1, 7], "x": 7, "y": 1},
+
+                {"matrix": [2, 0], "x": 0, "y": 2},
+                {"matrix": [2, 1], "x": 1, "y": 2},
+                {"matrix": [2, 2], "x": 2, "y": 2},
+                {"matrix": [2, 3], "x": 3, "y": 2},
+                {"matrix": [2, 4], "x": 4, "y": 2},
+                {"matrix": [2, 5], "x": 5, "y": 2},
+                {"matrix": [2, 6], "x": 6, "y": 2},
+                {"matrix": [2, 7], "x": 7, "y": 2},
+
+                {"matrix": [3, 0], "x": 0, "y": 3},
+                {"matrix": [3, 1], "x": 1, "y": 3},
+                {"matrix": [3, 2], "x": 2, "y": 3},
+                {"matrix": [3, 3], "x": 3, "y": 3},
+                {"matrix": [3, 4], "x": 4, "y": 3},
+                {"matrix": [3, 5], "x": 5, "y": 3},
+                {"matrix": [3, 6], "x": 6, "y": 3},
+                {"matrix": [3, 7], "x": 7, "y": 3}
             ]
         }
     }
