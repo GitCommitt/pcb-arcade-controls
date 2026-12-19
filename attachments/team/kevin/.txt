@@ -14,4 +14,30 @@ nadelen: je moet zelf een tijdbron aan geven.
 
 
 Dit onderzoek is samen met Fynn gedaan.
+
+
+
+onderzoek voor arcarde PCB controller
+
+QMK + VIA:
+
+voordelen extra keys, joystick via ADC, bootmagic
+
+nadelen: is dat de joysticken assen kun je in VIA niet omzetten naar andere knoppen.
+
+
+
+Vial = fork van QMK
+
+voordelen: meer instellen zonder te flashen zoals marcos en je hoeft geen JSON te laden.
+
+nadelen: de opdracht moet wel via VIA, fork loopt achter op QMK en de firmware wordt groter.
+
+
+
+eigen firmware (STM32CubeIDE of LwBTN): 
+
+je hebt volledige controle en leert van de software die bedrijven echt gebruiken maar dan moet je VIA odnersteuning en RGB zelf bouwen.
+
+
          
