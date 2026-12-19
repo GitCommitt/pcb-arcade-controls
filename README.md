@@ -141,7 +141,7 @@ De kabel die het uiteindelijk gaan worden zijn de [JST XH male / Quick-Connect W
 Wij gaan een matrix gebruiken in ons prinplaat ontwerp, aangezien dit super handig en overzichtelijk is voor het pin gebruik van de pins op de processor. De matrix houd in dat de data en ground pins van de connectors worden samengevoegd zogeheten een matrix. Hierdoor hebben we inplaats van 24 pins maar 10 pins nodig. De verhouding van de matrix is 4 x 6 dat zijn dus 4 rows en 6 columns. Hierdoor hebben wij dus meer mogelijkheden om andere dingen toe te voegen zoals een led strip of andere componenten.
 
 
-## Firmware (QMK)
+## Firmware Installeren (QMK)
 
 De firmware staat in `firmware/qmk/arcade_controller`.
 
@@ -154,22 +154,114 @@ De firmware staat in `firmware/qmk/arcade_controller`.
    qmk setup
    ```
 
-3. Haal de laatste versie van de repo binnen (in je repo-map):
-   ```
-   git pull
-   ```
+Gemaakt door: Fynn
 
-4. Kopieer de firmware naar QMK. Pas het pad aan naar waar jouw repo staat:
-   ```
-   cp -r "/c/PAD/NAAR/pcb-arcade-controls/firmware/qmk/arcade_controller" ~/qmk_firmware/keyboards/
-   ```
-   > In QMK MSYS schrijf je Windows-paden zo: `C:\School\...` wordt `/c/School/...`. Zet het pad tussen aanhalingstekens als er spaties in staan.
+# Firmware arcade controller: QMK en VIA
 
-5. Compileer de firmware:
-   ```
-   qmk compile -kb arcade_controller -km via
-   ```
-   Gelukt als je onderaan `[OK]` ziet en er een `arcade_controller_via.bin` in je `qmk_firmware`-map staat.
+## 1. Basisbestanden aanmaken
+
+Open **QMK MSYS** (na `qmk setup`) en typ dit commando om een nieuw keyboard aan te maken:
+
+```
+qmk new-keyboard
+```
+
+QMK stelt daarna een paar vragen. Deze antwoorden heb ik gegeven:
+
+- Keyboard Name: `arcade_controller`
+- Attribution: je GitHub-naam en je echte naam
+- Pick Base Layout: `none of the above`
+- Using a Development Board: `n`
+- Microcontroller: `STM32F072`
+
+QMK maakt dan de map `C:\Users\daanp\qmk_firmware\keyboards\arcade_controller` aan met `keyboard.json`, `keymaps/default/keymap.c` en `readme.md`.
+
+Daarna heb ik de map naar de repo gekopieerd (ook in QMK MSYS):
+
+```
+cp -r ~/qmk_firmware/keyboards/arcade_controller "/c/pad-naar-github-file/pcb-arcade-controls/pcb-arcade-controls/firmware/qmk/"
+```
+
+Vanaf nu pas je de bestanden alleen aan in de repo-map.
+
+## 2. keyboard.json
+
+- Matrix aangepast naar **4 rijen × 8 kolommen** (32 inputs).
+- Pinnen ingesteld:
+  - Kolommen: A4, A5, A6, A7, B0, B1, B2, B10
+  - Rijen: B11, B12, B13, B14
+- `url` ingevuld met de link naar de repo. Als `url` leeg is, keurt QMK het hele bestand af en krijg je de fout "No LAYOUTs defined".
+
+## 3. keymap.c (zonder VIA)
+
+In `keymaps/default/keymap.c` staan 32 inputs. Per input staat welke toets eruit komt. Om te testen gebruik ik A t/m Z en 1 t/m 6. Zo zie je in Kladblok meteen welke connector werkt.
+
+Let op: `keymap.c` moet in de map `keymaps/default/` staan, niet los in `keymaps/`.
+
+Dit is nog zonder VIA-support.
+
+## 4. VIA-support
+
+1. In de map `keymaps` heb ik een map `via` gemaakt.
+2. `keymap.c` uit `default` heb ik gekopieerd naar `via`.
+3. In de map `via` heb ik een bestand `rules.mk` gemaakt dat VIA aanzet:
+
+```
+VIA_ENABLE = yes
+```
+
+## 5. Eigen VID en PID
+
+In `keyboard.json` bij `usb` heeft de controller een eigen VID en PID gekregen:
+
+```
+"pid": "0x0001",
+"vid": "0x4450"
+```
+
+VIA herkent de controller aan deze twee nummers. Ze moeten straks precies hetzelfde zijn in de VIA-JSON.
+
+## 6. Compileren
+
+Dit doe je in **QMK MSYS**, niet in PowerShell. De regel kopieert de map uit de repo naar QMK en compileert hem daarna.
+
+Zonder VIA:
+
+```
+cp -r "/c/pad-naar-github-file/firmware/qmk/arcade_controller" ~/qmk_firmware/keyboards/ && qmk compile -kb arcade_controller -km default
+```
+
+Met VIA gebruik ik `-km via` in plaats van `-km default`. `-km` kiest welke map in `keymaps` wordt gebruikt.
+
+```
+cp -r "/c/pad-naar-github-file//pcb-arcade-controls/firmware/qmk/arcade_controller" ~/qmk_firmware/keyboards/ && qmk compile -kb arcade_controller -km via
+```
+
+De firmware staat daarna in `C:\pad-naar-qmk-firmware\qmk_firmware\arcade_controller_via.bin` (of `arcade_controller_default.bin`).
+
+## 7. Flashen
+
+1. Klik in QMK Toolbox op **Open** en kies het `.bin`-bestand uit `C:\pad-naar-qmk-firmware\qmk_firmware`. Check bij Local file of het juiste bestand staat.
+2. Houd SW1 ingedrukt, steek de USB-kabel in en wacht op de gele regel `STM32 DFU device connected`.
+3. Klik op **Flash** en wacht op **Flash complete**.
+4. Haal de USB-kabel eruit en steek hem opnieuw in, zonder SW1.
+
+## 8. Troubleshoot: de oude keymap blijft staan
+
+**Probleem:** na het flashen kwamen nog de toetsen van de vorige firmware eruit.
+
+**Oorzaak:** VIA slaat de keymap op in het geheugen van de chip. Flashen wist dat geheugen niet. VIA checkt met de bouwdatum van de firmware of het opgeslagen geheugen erbij hoort. De oude en de nieuwe firmware waren op dezelfde dag gebouwd, dus hij gebruikte de oude keymap.
+
+**Oplossing:**
+
+1. Haal de USB-kabel eruit.
+2. Verbind de connector **P1 JOY, kolom 1** (matrix 0,0, linksboven) met een knopje of draadje en houd dat vast.
+3. Steek de USB-kabel in. Het geheugen wordt gewist en de controller gaat in bootloadermodus.
+4. Haal de USB-kabel eruit en steek hem opnieuw in, zonder iets ingedrukt. Nu laadt hij de keymap uit `keymap.c`.
+
+## 9. Nog te doen
+
+- VIA-JSON maken met de naam, de VID en PID, de matrix van 4 × 8 en de layout. Daarna inladen op usevia.app via de Design-tab.
 
 ### Flashen
 
@@ -177,6 +269,8 @@ Houd de **BOOT-knop** ingedrukt, steek de USB-kabel in en voer uit:
 ```
 qmk flash -kb arcade_controller -km via
 ```
+
+Gemmaakt door: Daan Pronk
 # Process
 
 We zijn begonnen als een team met het bedenken van een strak plan om dit project zo goed en het soepelst mogelijk kan laten verlopen. We zijn eerst begonnen met de verdeling van de taken. In de PCB ontwerp periode zijn de volgende taken verdeelt. Fynn, Nathan en Kevin hebben de taken gekregen van het PCB ontwerp te creeren en dan ook gelijk in Kicad te verwerken. Daan en Bram hebben de taak gekregen om te kijken wat de beste opties zijn voor het gebruik van de pins. Hiermee word bedoeld van welke pins op de processor gebruikt worden voor data zodat het knoppen en joysticks goed gaan comminuceren met de processor. 
@@ -245,5 +339,7 @@ Iedereen is ook bezig met een verdieping software onderzoek maken wat we kunnen 
 In deze sprint zijn onze doelen om een planning te maken voor onze firmware voorbereiding. Het plan is dat iedereen volgens het examen beoordelingsdossier de delen maken die er worden gevraagd bij de examen beoordeling. Hiervoor gaat iedereen werken aan de volgende: Deel 2 - Leertraject en Smart-doelen. Tijdens de sprint word het logboek (readme) ook bijgewerkt.  Ook moet  de firmware geschreven worden.
 
 ### Aanpak
+
+Daan heeft de printplaat gesoldeert en heeft hij ook test. Hij was werkend en hij heeft gelijk de genodigde drivers geinstalleerd voor op de printplaat. 
 
 Daan is begonnen in WMK MSYS met het maken van een setup. In de terminal typ je (qmk new-keyboard). Als je die commando hebt ingevoerd dan gaat het programma de volgende vragen stellen. Keyboard Name: arcade_controller, Attribution: Maker, Pick Base Layout: none of the above, Using a Development Board?: n, Microcontroller: STM32F072. 
