@@ -212,3 +212,5 @@ In deze sprint zijn onze doelen om een planning te maken voor onze firmware voor
 Daan heeft de printplaat gesoldeert en heeft hij ook test. Hij was werkend en hij heeft gelijk de genodigde drivers geinstalleerd voor op de printplaat. 
 
 Daan is begonnen in WMK MSYS met het maken van een setup. In de terminal typ je (qmk new-keyboard). Als je die commando hebt ingevoerd dan gaat het programma de volgende vragen stellen. Keyboard Name: arcade_controller, Attribution: Maker, Pick Base Layout: none of the above, Using a Development Board?: n, Microcontroller: STM32F072. 
+
+Daan heeft ook alles geprogrammeert en gedocumenteerd. Dit is te vinden in [Setup](https://github.com/GitCommitt/pcb-arcade-controls/blob/main/setup.md). Als je deze stappenlijst volgt heb je uiteindelijk een werkend arcade controller.
