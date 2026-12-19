@@ -142,6 +142,55 @@ qmk flash -kb arcade_controller -km via
 3. Steek de USB-kabel in. Het geheugen wordt gewist en de controller gaat in bootloadermodus.
 4. Haal de USB-kabel eruit en steek hem opnieuw in, zonder iets ingedrukt. Nu laadt hij de keymap uit `keymap.c`.
 
+## 11. VIA-JSON maken (via.json)
+
+VIA heeft een beschrijving van de controller nodig: de naam, de VID en PID, de matrix en een plaatje van de knoppen. Dit bestand wordt niet gecompileerd, het is alleen voor VIA.
+
+1. Maak in de map `arcade_controller` een bestand `via.json`, naast `keyboard.json`. Niet in `keymaps/via`.
+2. Neem de naam, de VID en de PID over uit `keyboard.json`. De VID en PID moeten precies hetzelfde zijn, anders koppelt VIA het bestand niet aan de controller.
+3. Zet bij `matrix` het aantal rijen (4) en kolommen (8). Dit zijn getallen, dus zonder aanhalingstekens.
+4. Zet bij `layouts` → `keymap` per rij een lijst met 8 knoppen. Elke knop is zijn plek als "rij,kolom", bijvoorbeeld `"0,0"` voor P1 Up.
+
+Pinnen, chip, bootloader en features horen niet in `via.json`. Die zijn alleen voor het compileren.
+
+Zo ziet `via.json` eruit:
+
+```json
+{
+    "name": "Arcade Controller",
+    "productId": "0x0001",
+    "vendorId": "0x4450",
+    "matrix": {
+        "rows": 4,
+        "cols": 8
+    },
+    "layouts": {
+        "keymap": [
+            ["0,0", "0,1", "0,2", "0,3", "0,4", "0,5", "0,6", "0,7"],
+            ["1,0", "1,1", "1,2", "1,3", "1,4", "1,5", "1,6", "1,7"],
+            ["2,0", "2,1", "2,2", "2,3", "2,4", "2,5", "2,6", "2,7"],
+            ["3,0", "3,1", "3,2", "3,3", "3,4", "3,5", "3,6", "3,7"]
+        ]
+    }
+}
+```
+
+## 12. Inladen in VIA
+
+1. Flash de VIA-firmware: `arcade_controller_via.bin` (zie stap 8 en 9).
+2. Open [usevia.app](https://usevia.app) in Chrome of Edge.
+3. Ga naar **Settings** en zet **Show Design tab** aan.
+4. Ga naar **Design**, klik op **Load** en kies `via.json`.
+5. Ga naar **Configure**, klik op **Authorize device** en kies de Arcade Controller.
+6. Je ziet nu een rooster van 4 × 8 knoppen. Klik op een knop en kies een andere toets. De controller slaat dat meteen op, zonder compileren of flashen.
+7. Test in Kladblok of de nieuwe toets eruit komt.
+
+**Let op:**
+
+- VIA onthoudt `via.json` alleen in de browser waarin je hem hebt ingeladen. Op een andere pc of in een andere browser laad je hem opnieuw in.
+- Krijg je de melding "could not find a V3 definition"? Dan is `via.json` niet ingeladen, of verschillen de VID en PID van die in `keyboard.json`.
+- Komen er na het flashen nog oude toetsen uit? Zie stap 10.
+
 ---
 
 Gemaakt door: Fynn (installeren) en Daan Pronk (setup PCB en firmware)
