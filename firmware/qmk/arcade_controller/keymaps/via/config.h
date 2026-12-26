@@ -1,0 +1,2 @@
+#define WS2812_DI_PIN A8
+#define RGBLIGHT_LED_COUNT 60
