@@ -191,6 +191,51 @@ Zo ziet `via.json` eruit:
 - Krijg je de melding "could not find a V3 definition"? Dan is `via.json` niet ingeladen, of verschillen de VID en PID van die in `keyboard.json`.
 - Komen er na het flashen nog oude toetsen uit? Zie stap 10.
 
+## 13. Ledstrip (WS2812)
+
+### Aansluiten
+
+Haal eerst de 5V-voeding en de USB-kabel los. De ledstrip gaat op connector **J43**:
+
+- Pin 1: **5V** (de kant met het witte hoekje op de print)
+- Pin 2: **DIN** (data)
+- Pin 3: **GND**
+
+Let op:
+
+- Sluit de kabel aan op de kant van de strip waar **DIN** staat. De pijltjes op de strip wijzen van de kabel af.
+- Ga af op de tekst op de strip, niet op de kleur van de draden. Draai 5V en GND nooit om, dan kan de strip kapotgaan.
+- De strip krijgt stroom van een aparte 5V-voeding op connector **J42**.
+
+### Firmware
+
+In `keymaps/via/rules.mk` staat een regel die de verlichting aanzet:
+
+```
+RGBLIGHT_ENABLE = yes
+```
+
+In `keymaps/via/config.h` staan de datapin en het aantal leds:
+
+```c
+#define WS2812_DI_PIN A8
+#define RGBLIGHT_LED_COUNT 60
+```
+
+Heb je een strip met een ander aantal leds, pas dan `RGBLIGHT_LED_COUNT` aan. Compileer en flash daarna opnieuw met `-km via` (zie stap 8 en 9).
+
+### Testen
+
+1. Zet eerst de 5V-voeding aan.
+2. Steek daarna de USB-kabel in, zonder SW1.
+3. Alle leds worden rood. Dat is de standaardkleur van QMK.
+
+### Werkt het niet?
+
+- **Willekeurige kleuren of geen licht:** kijk of de kabel op DIN zit en niet op DOUT (de andere kant van de strip).
+- **Strip blijft uit:** laat de 5V aan en steek de USB-kabel opnieuw in. De kleur wordt alleen bij het opstarten verstuurd.
+- **Nog steeds uit:** meet op de strip tussen 5V en GND. Dat moet ongeveer 5 V zijn.
+
 ---
 
 Gemaakt door: Fynn (installeren) en Daan Pronk (setup PCB en firmware)
